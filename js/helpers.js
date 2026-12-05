@@ -1,4 +1,7 @@
-// 1.The getDiscountRate function  uses switch inside. 
+
+// PART2 ---- conditionals & Loops 
+
+// The getDiscountRate function  uses switch inside. 
 function getDiscountRate(tier) {
   switch (tier) {
     case "gold":
@@ -12,7 +15,7 @@ function getDiscountRate(tier) {
   }
 }
 
-/* 2. Uses if / else if / else
+/* Uses if / else if / else
 -- you can test with file data.js in products array.
 */
 
@@ -28,7 +31,7 @@ function stockLabel(stock) {
   }
 }
 
-// 3. Uses a plain for loop (no array methods)
+// Uses a plain for loop (no array methods)
 function countInStock(list) {
   let count = 0;
   for (let i = 0; i < list.length; i++) {
@@ -40,7 +43,7 @@ function countInStock(list) {
 }
 
 
-/* 4. Uses a for loop and break
+/*  Uses a for loop and break
  Test with products array in data.js
 */
 
@@ -56,7 +59,7 @@ function findFirstOutOfStock(list) {
 
 
 
-/*5. Uses a for loop and continue
+/* Uses a for loop and continue
  Test with products array in data.js
  */
 
@@ -70,7 +73,7 @@ function printNamesExcept(list, category) {
 }
 
 
-/* 6. Loops through order.items and sums qty
+/* Loops through order.items and sums qty
  Test with orders array in data.js
 */
 
@@ -83,7 +86,7 @@ function sumQuantities(order) {
 }
 
 
-/* 7. Uses nested loops (no array methods)
+/*  Uses nested loops (no array methods)
 Test data.js with orders and products arrays
 */
 function orderTotal(order, list) {
@@ -121,7 +124,7 @@ function askUntilValid() {
   return num
 }
 
-// 10. Nested for loops for an n x n table
+//  Nested for loops for an n x n table
 function multiplicationTable(n) {
   for (let i = 1; i <= n; i++) {
     let row = "";
@@ -129,5 +132,59 @@ function multiplicationTable(n) {
       row += (i * j) + "\t";
     }
     console.log(row.trim());
+  }
+}
+
+
+// PART3 ---- Functions and Scope
+// Format Price Function
+function formatPrice(amount) {
+  const numStr=String(amount)
+  let result=""
+  let count=0
+
+  for(let i=numStr.length-1;i>=0;i--){
+    result=numStr[i]+result
+    count++
+    if(count%3===0 && i!==0){
+      result=","+result
+    }
+  }
+  return "RWF" + result;
+}
+
+
+// formatDate(dateString)
+function formatDate(dateString) {
+  const months = [
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+  ];
+  return `${dateString.split("-")[2]} ${months[Number(dateString.split("-")[1]) - 1]} ${dateString.split("-")[0]}`;
+}
+
+
+
+// slugify(text)
+function slugify(text) {
+  return text.trim().toLowerCase().split(" ").join("-")
+}
+
+
+// sumAll()
+function sumAll() {
+  let total = 0
+
+  for (let i = 0; i < arguments.length; i++) {
+    total += arguments[i]
+  }
+
+  return total
+}
+
+// Higher-order functions and callbacks.
+function repeat(fn, times) {
+  for (let i = 0; i < times; i++) {
+    fn(i);
   }
 }
