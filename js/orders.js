@@ -115,45 +115,91 @@ function totalSpentByCustomer(orderList, list, customerList, customerId) {
     }, 0);
 }
 
-// Returns the customer object who spent the most on "delivered" orders,
-// or null if there are no valid orders.
+// Returns the customer object who spent the most on "delivered" orders.
 function bestCustomer(orderList, list, customerList) {
-  if(!Array.isArray(orderList) || orderList.length === 0) {
-    return null
+  if (!Array.isArray(customerList) || customerList.length === 0) {
+    return null;
   }
 
-  let bestCustomerId = null
-  let highestTotal = -1;
+  let topCustomer = null;
+  let highestTotal = 0;
 
-  for(let i = 0; i < orderList.length; i++) {
-    const order = orderList[i]
-    
-    if(!order || typeof order.customerId !== "string") {
+  for (let i = 0; i < customerList.length; i++) {
+    const customer = customerList[i];
+    if (!customer || typeof customer.id !== "string") {
       continue;
     }
 
-    const spent = totalSpentByCustomer(orderList, list, customerList, order.customerId);
+    const spent = totalSpentByCustomer(orderList, list, customerList, customer.id);
 
-    if(spent > highestTotal) {
-      highestTotal = spent
-      bestCustomerId = order.customerId
+    if (spent > highestTotal) {
+      highestTotal = spent;
+      topCustomer = customer;
     }
   }
 
-  if(!bestCustomerId || !Array.isArray(customerList)){
-   return null 
+  return topCustomer;
+}
+
+// Returns the product with the highest total qty across all non-cancelled orders.
+function mostSoldProduct(orderList, list) {
+  if (!Array.isArray(orderList) || !Array.isArray(list)) {
+    return null;
   }
 
-  for (let j = 0; j < customerList.length; j++) {
-    if (customerList[j] && customerList[j].id === bestCustomerId) {
-      return customerList[j];
+  const totals = {};
+
+  for (let i = 0; i < orderList.length; i++) {
+    const order = orderList[i];
+    if (!order || order.status === "cancelled" || !Array.isArray(order.items)) {
+      continue;
+    }
+
+    for (let j = 0; j < order.items.length; j++) {
+      const item = order.items[j];
+      if (!item || !item.productId) {
+        continue;
+      }
+      totals[item.productId] = (totals[item.productId] || 0) + item.qty;
+    }
+  }
+
+  let bestId = null;
+  let bestQty = 0;
+
+  for (const id in totals) {
+    if (totals[id] > bestQty) {
+      bestQty = totals[id];
+      bestId = id;
+    }
+  }
+
+  for (let k = 0; k < list.length; k++) {
+    if (list[k] && list[k].id === bestId) {
+      return list[k];
     }
   }
 
   return null;
 }
 
+function todayString() {
+  const now = new Date()
+  const year = now.getFullYear()
 
+  let month = String(now.getMonth() + 1)
+  let day = String(now.getDate())
+
+  if(month.length < 2) {
+    month = "0" + month;
+  }
+
+  if(day.length < 2) {
+    day = "0" + day;
+  }
+
+  return year + "-" + month + "-" + day;
+}
 
 /*    testing samples   */
 // console.log(isValidOrderInput(orders[0])); true
@@ -162,3 +208,5 @@ function bestCustomer(orderList, list, customerList) {
 // console.log(ordersForCustomer(orders, "C001"));
 // console.log("C001 (Aline Uwase) delivered spent:", totalSpentByCustomer(orders, products, customers, "C001"));
 // console.log("Best customer:", bestCustomer(orders, products, customers));
+// console.log(mostSoldProduct(orders, products));
+// console.log(todayString());
