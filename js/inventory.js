@@ -30,8 +30,7 @@ function getLowStock(list, threshold) {
 // Returns the product or null. Use a loop or filter.
 function findById(list, id) {
   const listCheck = Array.isArray(list) ? list : [];
-
-  for (var i = 0; i < listCheck.length; i++) {
+  for (let i = 0; i < listCheck.length; i++) {
     let product = listCheck[i];
     if (product && product.id === id) {
       return product
@@ -87,13 +86,13 @@ function allTags(list) {
   const listCheck = Array.isArray(list) ? list : [];
   let tags = [];
 
-  for (var i = 0; i < listCheck.length; i++) {
+  for (let i = 0; i < listCheck.length; i++) {
     let product = listCheck[i];
     if (!product || !Array.isArray(product.tags)) {
       continue;
     }
 
-    for (var j = 0; j < product.tags.length; j++) {
+    for (let j = 0; j < product.tags.length; j++) {
       let tag = product.tags[j];
       if (tags.indexOf(tag) === -1) {
         tags.push(tag);
@@ -142,7 +141,7 @@ function search(list, query) {
 
     let tagMatch = false;
     if (Array.isArray(product.tags)) {
-      for (var i = 0; i < product.tags.length; i++) {
+      for (let i = 0; i < product.tags.length; i++) {
         let tag = product.tags[i];
         if (typeof tag === "string" && tag.toLowerCase().indexOf(cleanQuery) !== -1) {
           tagMatch = true;
@@ -237,7 +236,7 @@ function restock(list, id, qty) {
     let currentStock = typeof product.stock === "number" ? product.stock : 0;
     let updated = {};
 
-    for (var key in product) {
+    for (let key in product) {
       if (Object.prototype.hasOwnProperty.call(product, key)) {
         updated[key] = product[key];
       }
@@ -255,7 +254,7 @@ function removeProduct(list, id) {
   let copy = listCheck.slice()
   let foundIndex = -1;
 
-  for (var i = 0; i < copy.length; i++) {
+  for (let i = 0; i < copy.length; i++) {
     if (copy[i] && copy[i].id === id) {
       foundIndex = i;
       break
