@@ -1,6 +1,6 @@
 
-// PART2 ---- conditionals & Loops 
-// The getDiscountRate function  uses switch inside. 
+// PART2 ---- conditionals & Loops -----
+// Returns the discount for a customer tier.
 function getDiscountRate(tier) {
   switch (tier) {
     case "gold":
@@ -14,9 +14,9 @@ function getDiscountRate(tier) {
   }
 }
 
-/* Uses if / else if / else
--- you can test with file data.js in products array.
-*/
+/* Converts a product stock
+  number into a simple stock label.
+  */
 
 function stockLabel(stock) {
   if (stock === 0) {
@@ -30,7 +30,8 @@ function stockLabel(stock) {
   }
 }
 
-// Uses a plain for loop (no array methods)
+/*Counts how many products in a list are in stock.*/ 
+
 function countInStock(list) {
   let count = 0;
   for (let i = 0; i < list.length; i++) {
@@ -42,9 +43,7 @@ function countInStock(list) {
 }
 
 
-/*  Uses a for loop and break
- Test with products array in data.js
-*/
+/*Finds and returns the first product that has no stock.*/ 
 
 function findFirstOutOfStock(list) {
   let found = null;
@@ -58,10 +57,7 @@ function findFirstOutOfStock(list) {
 
 
 
-/* Uses a for loop and continue
- Test with products array in data.js
- */
-
+/*Prints product names, except for the chosen category.*/ 
 function printNamesExcept(list, category) {
   for (let i = 0; i < list.length; i++) {
     if (list[i].category === category) {
@@ -72,10 +68,7 @@ function printNamesExcept(list, category) {
 }
 
 
-/* Loops through order.items and sums qty
- Test with orders array in data.js
-*/
-
+/*Adds together the quantity of every item in an order.*/ 
 function sumQuantities(order) {
   let totalQty = 0
   for (let i = 0; i < order.items.length; i++) {
@@ -85,9 +78,7 @@ function sumQuantities(order) {
 }
 
 
-/*Uses nested loops (no array methods)
-Test data.js with orders and products arrays
-*/
+/*Adds up the total price of all items in an order.*/ 
 function orderTotal(order, list) {
   let total = 0
   for (let i = 0; i < order.items.length; i++) {
@@ -103,7 +94,7 @@ function orderTotal(order, list) {
 }
 
 
-// 8. Uses a while loop
+/*Prints a countdown, then says that all stock is sold.*/ 
 function countdownStock(n) {
   while (n > 0) {
     console.log(n)
@@ -112,7 +103,7 @@ function countdownStock(n) {
   console.log("Sold out!")
 }
 
-// 9. Uses a do...while loop with prompt()
+/*Keeps asking until the user enters a number from 1 to 10.*/ 
 function askUntilValid() {
   let num
   do {
@@ -123,7 +114,7 @@ function askUntilValid() {
   return num
 }
 
-//  Nested for loops for an n x n table
+/*Prints a multiplication table with n rows and n columns.*/ 
 function multiplicationTable(n) {
   for (let i = 1; i <= n; i++) {
     let row = "";
