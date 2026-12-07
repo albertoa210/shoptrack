@@ -1,5 +1,5 @@
+ // Part 2: conditionals & Loops 
 
-// PART2 ---- conditionals & Loops -----
 // Returns the discount for a customer tier.
 function getDiscountRate(tier) {
   switch (tier) {
