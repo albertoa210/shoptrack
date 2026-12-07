@@ -21,7 +21,7 @@ function getInStock(list) {
 // Products where 0 < stock <= threshold. If threshold is not given, use 5.
 function getLowStock(list, threshold) {
    const listCheck = Array.isArray(list) ? list : [];
-   var limit = threshold === undefined ? 5 : threshold
+   let limit = threshold === undefined ? 5 : threshold
    return listCheck.filter(function(product) {
       return product && product.stock > 0 && product.stock <= limit
    })
@@ -32,7 +32,7 @@ function findById(list, id) {
   const listCheck = Array.isArray(list) ? list : [];
 
   for (var i = 0; i < listCheck.length; i++) {
-    var product = listCheck[i];
+    let product = listCheck[i];
     if (product && product.id === id) {
       return product
     }
@@ -51,7 +51,7 @@ function getNames(list) {
 
 // reduce → sum of price * stock.
 function totalInventoryValue(list) {
-   var listCheck = Array.isArray(list) ? list : []
+   const listCheck = Array.isArray(list) ? list : []
    return listCheck.reduce(function(sum, product) {
       if(!product) {
          return sum;
@@ -63,14 +63,14 @@ function totalInventoryValue(list) {
 // forEach → build { accessories: [...], displays: [...], ... } by hand.
 function groupByCategory(list) {
   const listCheck = Array.isArray(list) ? list : [];
-  var grouped = {};
+  let grouped = {};
 
   listCheck.forEach(function (product) {
     if (!product) {
       return;
     }
 
-    var category = product.category;
+    let category = product.category;
 
     if (!grouped[category]) {
       grouped[category] = []
@@ -85,16 +85,16 @@ function groupByCategory(list) {
 // Loops + indexOf → sorted array of unique tags across all products.
 function allTags(list) {
   const listCheck = Array.isArray(list) ? list : [];
-  var tags = [];
+  let tags = [];
 
   for (var i = 0; i < listCheck.length; i++) {
-    var product = listCheck[i];
+    let product = listCheck[i];
     if (!product || !Array.isArray(product.tags)) {
       continue;
     }
 
     for (var j = 0; j < product.tags.length; j++) {
-      var tag = product.tags[j];
+      let tag = product.tags[j];
       if (tags.indexOf(tag) === -1) {
         tags.push(tag);
       }
@@ -108,11 +108,11 @@ function allTags(list) {
 // slice() + sort() → new sorted array without mutating the original.
 function sortByPrice(list, direction) {
   const listCheck = Array.isArray(list) ? list : [];
-  var order = direction === "desc" ? "desc" : "asc";
+  let order = direction === "desc" ? "desc" : "asc";
 
   return listCheck.slice().sort(function (a, b) {
-    var priceA = a && typeof a.price === "number" ? a.price : 0;
-    var priceB = b && typeof b.price === "number" ? b.price : 0;
+    let priceA = a && typeof a.price === "number" ? a.price : 0;
+    let priceB = b && typeof b.price === "number" ? b.price : 0;
 
     if (order === "desc") {
       return priceB - priceA
@@ -126,7 +126,7 @@ function sortByPrice(list, direction) {
 // Mix: ternary for simple value guards, if/else for multi-step matching
 function search(list, query) {
   const listCheck = Array.isArray(list) ? list : [];
-  var cleanQuery = typeof query === "string" ? query.trim().toLowerCase() : "";
+  let cleanQuery = typeof query === "string" ? query.trim().toLowerCase() : "";
 
   if (cleanQuery === "") {
     return [];
@@ -137,13 +137,13 @@ function search(list, query) {
       return false;
     }
 
-    var nameText = typeof product.name === "string" ? product.name.toLowerCase() : "";
-    var nameMatch = nameText.indexOf(cleanQuery) !== -1;
+    let nameText = typeof product.name === "string" ? product.name.toLowerCase() : "";
+    let nameMatch = nameText.indexOf(cleanQuery) !== -1;
 
-    var tagMatch = false;
+    let tagMatch = false;
     if (Array.isArray(product.tags)) {
       for (var i = 0; i < product.tags.length; i++) {
-        var tag = product.tags[i];
+        let tag = product.tags[i];
         if (typeof tag === "string" && tag.toLowerCase().indexOf(cleanQuery) !== -1) {
           tagMatch = true;
           break
@@ -188,10 +188,10 @@ function allAffordable(list, maxPrice) {
 // cheapest(list) Using a loop.
 function cheapest(list) {
    const listCheck = Array.isArray(list) ? list : [];
-   var best = null
+   let best = null
 
-   for(var i = 0; i < listCheck.length; i++) {
-      var product = listCheck[i]
+   for(let i = 0; i < listCheck.length; i++) {
+      let product = listCheck[i]
 
       if(!product || typeof product.price !== "number"){
          continue
@@ -207,10 +207,10 @@ function cheapest(list) {
 // mostExpensive(list) Using a loop.
 function mostExpensive(list) {
    const listCheck = Array.isArray(list) ? list : [];
-   var best = null
+   let best = null
 
-   for(var i = 0; i < listCheck.length; i++) {
-      var product = listCheck[i]
+   for(let i = 0; i < listCheck.length; i++) {
+      let product = listCheck[i]
 
       if(!product || typeof product.price !== "number") {
          continue
@@ -227,15 +227,15 @@ function mostExpensive(list) {
 // Returns a new array with matching product's stock increased; original untouched
 function restock(list, id, qty) {
   const listCheck = Array.isArray(list) ? list : [];
-  var addAmount = typeof qty === "number" && !Number.isNaN(qty) ? qty : 0;
+  let addAmount = typeof qty === "number" && !Number.isNaN(qty) ? qty : 0;
 
   return listCheck.map(function (product) {
     if (!product || product.id !== id) {
       return product;
     }
 
-    var currentStock = typeof product.stock === "number" ? product.stock : 0;
-    var updated = {};
+    let currentStock = typeof product.stock === "number" ? product.stock : 0;
+    let updated = {};
 
     for (var key in product) {
       if (Object.prototype.hasOwnProperty.call(product, key)) {
@@ -252,8 +252,8 @@ function restock(list, id, qty) {
 // Finds index via loop, makes a copy first, then removes with splice
 function removeProduct(list, id) {
   const listCheck = Array.isArray(list) ? list : [];
-  var copy = listCheck.slice()
-  var foundIndex = -1;
+  let copy = listCheck.slice()
+  let foundIndex = -1;
 
   for (var i = 0; i < copy.length; i++) {
     if (copy[i] && copy[i].id === id) {
@@ -282,15 +282,15 @@ function addProduct(list, product) {
 // Bubble sort on a copy using nested loops (no .sort())
 function bubbleSortByStock(list) {
   const listCheck = Array.isArray(list) ? list : [];
-  var arr = listCheck.slice()
+  let arr = listCheck.slice()
 
-  for (var i = 0; i < arr.length - 1; i++) {
-    for (var j = 0; j < arr.length - 1 - i; j++) {
-      var stockA = arr[j] && typeof arr[j].stock === "number" ? arr[j].stock : 0;
-      var stockB = arr[j + 1] && typeof arr[j + 1].stock === "number" ? arr[j + 1].stock : 0;
+  for (let i = 0; i < arr.length - 1; i++) {
+    for (let j = 0; j < arr.length - 1 - i; j++) {
+      let stockA = arr[j] && typeof arr[j].stock === "number" ? arr[j].stock : 0;
+      let stockB = arr[j + 1] && typeof arr[j + 1].stock === "number" ? arr[j + 1].stock : 0;
 
       if (stockA > stockB) {
-        var temp = arr[j]
+        let temp = arr[j]
         arr[j] = arr[j + 1];
         arr[j + 1] = temp
       }
