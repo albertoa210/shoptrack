@@ -30,7 +30,6 @@ function getLowStock(list, threshold) {
 // Returns the product or null. Use a loop or filter.
 function findById(list, id) {
   const listCheck = Array.isArray(list) ? list : [];
-
   for (let i = 0; i < listCheck.length; i++) {
     let product = listCheck[i];
     if (product && product.id === id) {
