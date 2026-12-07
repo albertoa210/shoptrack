@@ -299,3 +299,15 @@ function bubbleSortByStock(list) {
 
   return arr;
 }
+
+// testing samples
+// console.log("In stock:", getInStock(products));
+// console.log("Low stock (<=5):", getLowStock(products));
+// console.log("Find P003:", findById(products, "P003"));
+// console.log("Names:", getNames(products));
+// console.log("Total value:", totalInventoryValue(products));
+// console.log("By category:", groupByCategory(products));
+// console.log("All tags:", allTags(products));
+// console.log("Search 'usb':", search(products, "usb"));
+// console.log("Cheapest:", cheapest(products));
+// console.log("Most expensive:", mostExpensive(products));
