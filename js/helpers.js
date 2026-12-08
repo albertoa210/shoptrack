@@ -30,7 +30,9 @@ function stockLabel(stock) {
   }
 }
 
-/*Counts how many products in a list are in stock.*/ 
+/*Counts how many products
+ in a list are in stock.
+ */ 
 
 function countInStock(list) {
   let count = 0;
@@ -43,7 +45,9 @@ function countInStock(list) {
 }
 
 
-/*Finds and returns the first product that has no stock.*/ 
+/*Finds and returns the
+ first product that has no stock.
+ */ 
 
 function findFirstOutOfStock(list) {
   let found = null;
